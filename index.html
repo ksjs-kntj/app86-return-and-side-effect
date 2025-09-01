@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>app86-return-and-side-effect</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb); /* 涼しげブルー */
+    }
+    h1 {
+      margin-bottom: 10px;
+      color: #2c3e50;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 40px;
+      color: #2c3e50;
+      font-size: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 340px;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      transition: border 0.3s;
+    }
+    input:focus {
+      border-color: #6a89cc;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #6a89cc;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    button:hover {
+      background: #4a69bd;
+      transform: scale(1.05);
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 10px 15px;
+      border-radius: 12px;
+      background: #f1f1f1;
+      display: inline-block;
+      min-width: 220px;
+    }
+    ul.explanation {
+      text-align: left;
+      max-width: 340px;
+      margin: 20px auto 0;
+      line-height: 1.6;
+      background: rgba(255,255,255,0.8);
+      padding: 15px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>app86-return-and-side-effect 📝</h1>
+  <div class="card">
+    <input id="nameInput" type="text" placeholder="名前を入力" />
+    <input id="ageInput" type="text" placeholder="年齢を入力" />
+    <button id="btn">チェック</button>
+    <p id="result">ここに結果が表示されます</p>
+  </div>
+
+  <h2>📖 このアプリの仕組み</h2>
+  <ul class="explanation">
+    <li><strong>return型関数</strong>：データを加工して <em>値を返す</em> だけ</li>
+    <li><strong>副作用型関数</strong>：画面（DOM）を直接更新する</li>
+    <li><strong>メイン処理</strong>：returnで受け取った値を画面に表示＋ログ(console.log)に残す</li>
+  </ul>
+
+  <script>
+    /*---- DOM参照 ---------------------------*/
+    // TODO: 名前, 年齢, ボタン, 結果表示を参照する
+    const nameInputEl = document.getElementById('nameInput');
+    const ageInputEl = document.getElementById('ageInput');
+    const btnEl = document.getElementById('btn');
+    const resultEl = document.getElementById('result');
+
+    /*---- 関数定義（入力チェック用） ---------------------------*/
+    // TODO: 引数を受け取り、エラーメッセージ or OKメッセージを返す
+    const definitionFunc = (getNameValue, getAgeValue) => {
+      
+      if (getNameValue === '') {
+        if (getAgeValue === '') {
+          // 名前なし / 年齢なし
+          return "⚠️ 👬名前👬と🔢年齢🔢を入力してください。";
+        } else {
+          // 名前なし / 年齢あり
+          return "⚠️ 👬名前👬を入力してください。";
+        }
+      } else {
+        if (getAgeValue === '') {
+          // 名前あり / 年齢なし
+          return "⚠️ 🔢年齢🔢を入力してください。";
+        } else {
+          // 名前あり / 年齢あり
+          return `👬 ${getNameValue} 👬さんは、🔢 ${getAgeValue} 🔢歳です。`;
+        }
+      }
+    };
+
+    /*---- メイン処理 ---------------------------*/
+    const mainFunc = () => {
+      // TODO: 入力値を取得 → チェック関数を呼ぶ
+      const inputNameValue = nameInputEl.value;
+      const inputAgeValue = ageInputEl.value;
+
+      const checkValue = definitionFunc(inputNameValue, inputAgeValue);
+
+      // TODO: 戻り値を画面に表示（副作用）
+      resultEl.textContent = checkValue;
+
+      // TODO: 戻り値を console.log に記録（ログ）
+      console.log(checkValue);
+    };
+
+    /*---- イベント登録 ---------------------------*/
+    // TODO: ボタンが押されたら mainFunc を実行
+    btnEl.addEventListener('click', () => {
+      mainFunc();
+    });
+  </script>
+</body>
+</html>
